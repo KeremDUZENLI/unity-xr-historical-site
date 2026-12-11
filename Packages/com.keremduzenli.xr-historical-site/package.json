@@ -1,0 +1,26 @@
+{
+  "name": "com.keremduzenli.xr-historical-site",
+  "version": "1.0.0",
+  "displayName": "XR Historical Site & Paradata Toolkit",
+  "description": "Monument-agnostic Unity 6 URP, OpenXR, and WebGL modules for cross-device virtual heritage and layered archaeological paradata.",
+  "unity": "6000.3",
+  "dependencies": {
+    "com.unity.render-pipelines.universal": "17.3.0",
+    "com.unity.xr.openxr": "1.16.1",
+    "com.unity.xr.interaction.toolkit": "3.3.2",
+    "com.unity.inputsystem": "1.20.0",
+    "com.unity.ugui": "2.0.0"
+  },
+  "keywords": [
+    "xr",
+    "virtual-heritage",
+    "paradata",
+    "openxr",
+    "webgl"
+  ],
+  "author": {
+    "name": "Kerem Düzenli",
+    "email": "kerem.duzenli@inf.unideb.hu"
+  },
+  "license": "MIT"
+}
