@@ -1,5 +1,17 @@
 {
   "dependencies": {
+    "com.keremduzenli.xr-historical-site": {
+      "version": "file:com.keremduzenli.xr-historical-site",
+      "depth": 0,
+      "source": "embedded",
+      "dependencies": {
+        "com.unity.render-pipelines.universal": "17.3.0",
+        "com.unity.xr.openxr": "1.16.1",
+        "com.unity.xr.interaction.toolkit": "3.3.2",
+        "com.unity.inputsystem": "1.20.0",
+        "com.unity.ugui": "2.0.0"
+      }
+    },
     "com.unity.ai.navigation": {
       "version": "2.0.15",
       "depth": 0,
