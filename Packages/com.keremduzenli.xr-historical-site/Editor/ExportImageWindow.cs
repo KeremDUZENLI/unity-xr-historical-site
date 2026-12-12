@@ -26,7 +26,7 @@ namespace KeremDuzenli.XrHistoricalSite.Editor
         private int flatWidth = 3840;
         private int flatHeight = 2160;
 
-        [MenuItem("Tools/XR Historical Site/Export/Image", false, 3001)]
+        [MenuItem("Tools/XR Historical Site/Export/Image", false, 4001)]
         public static void ShowWindow()
         {
             GetWindow<ExportImageWindow>("Export Image");

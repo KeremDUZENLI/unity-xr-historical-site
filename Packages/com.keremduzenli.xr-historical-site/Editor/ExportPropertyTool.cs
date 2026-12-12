@@ -8,7 +8,7 @@ namespace KeremDuzenli.XrHistoricalSite.Editor
 {
     public static class ExportPropertyTool
     {
-        [MenuItem("Tools/XR Historical Site/Export/Property", false, 3002)]
+        [MenuItem("Tools/XR Historical Site/Export/Property", false, 4002)]
         public static void ExportSelection()
         {
             GameObject selectedObject = Selection.activeGameObject;

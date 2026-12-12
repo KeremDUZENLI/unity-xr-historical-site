@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <title>{{{ PRODUCT_NAME }}}</title>
+    <link rel="shortcut icon" type="image/svg+xml" href="TemplateData/icon.svg" />
+    <link rel="stylesheet" href="style.css?v={{{ PRODUCT_VERSION }}}" />
+  </head>
+  <body>
+    <div
+      id="unity-container"
+      data-loader-url="Build/{{{ LOADER_FILENAME }}}"
+      data-data-url="Build/{{{ DATA_FILENAME }}}"
+      data-framework-url="Build/{{{ FRAMEWORK_FILENAME }}}"
+      data-code-url="Build/{{{ CODE_FILENAME }}}"
+      data-company-name="{{{ COMPANY_NAME }}}"
+      data-product-name="{{{ PRODUCT_NAME }}}"
+      data-product-version="{{{ PRODUCT_VERSION }}}"
+    >
+      <canvas id="unity-canvas" tabindex="-1"></canvas>
+      <div id="unity-loading-bar">
+        <div id="unity-logo"></div>
+        <div id="unity-progress-bar-empty">
+          <div id="unity-progress-bar-full"></div>
+        </div>
+      </div>
+      <div id="unity-warning"></div>
+    </div>
+
+    <div id="rotate-overlay">
+      <svg
+        id="rotate-icon"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke-width="1.8"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+      >
+        <rect x="7" y="2" width="10" height="20" rx="2" ry="2"></rect>
+        <line x1="12" y1="18" x2="12.01" y2="18"></line>
+      </svg>
+      <div id="rotate-text">Rotate your device to landscape mode</div>
+    </div>
+
+    <script src="app.js?v={{{ PRODUCT_VERSION }}}"></script>
+  </body>
+</html>

@@ -108,7 +108,7 @@ namespace KeremDuzenli.XrHistoricalSite.Editor
     {
         private BuildCatalogConfig catalog;
 
-        [MenuItem("Tools/XR Historical Site/Build Switcher", false, 2000)]
+        [MenuItem("Tools/XR Historical Site/Build Switcher", false, 1000)]
         public static void ShowWindow()
         {
             GetWindow<BuildProfileWindow>("XR Build Switcher");
