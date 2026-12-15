@@ -1,0 +1,49 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8dfec4e9031712b4985d43126a4cf53d, type: 3}
+  m_Name: BuildCatalogConfig
+  m_EditorClassIdentifier: KeremDuzenli.XrHistoricalSite.Editor::KeremDuzenli.XrHistoricalSite.Editor.BuildCatalogConfig
+  companyName: XrHistoricalSite
+  profiles:
+  - profileId: Demo-Panorama-HMD
+    buildName: HistoricalSite-Panorama-HMD
+    sceneAsset: {fileID: 0}
+    scenePath: Assets/Scenes/Demo-Panorama-HMD.unity
+    packageIdentifier: com.keremduzenli.xrhistoricalsite.demo.panorama.hmd
+    targetPlatform: 13
+    targetGroup: 7
+    renderPipelineAsset: {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}
+    fallbackRenderPipelinePath: Assets/Settings/Mobile_RPAsset.asset
+    requiresOpenXr: 1
+    webGlTemplate: PROJECT:FullWindow
+  - profileId: Demo-Interactive-HMD
+    buildName: HistoricalSite-Interactive-HMD
+    sceneAsset: {fileID: 0}
+    scenePath: Assets/Scenes/Demo-Interactive-HMD.unity
+    packageIdentifier: com.keremduzenli.xrhistoricalsite.demo.interactive.hmd
+    targetPlatform: 13
+    targetGroup: 7
+    renderPipelineAsset: {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}
+    fallbackRenderPipelinePath: Assets/Settings/Mobile_RPAsset.asset
+    requiresOpenXr: 1
+    webGlTemplate: PROJECT:FullWindow
+  - profileId: Demo-Interactive-WEB
+    buildName: HistoricalSite-Interactive-WEB
+    sceneAsset: {fileID: 0}
+    scenePath: Assets/Scenes/Demo-Interactive-WEB.unity
+    packageIdentifier: com.keremduzenli.xrhistoricalsite.demo.interactive.web
+    targetPlatform: 20
+    targetGroup: 13
+    renderPipelineAsset: {fileID: 11400000, guid: 5e6cbd92db86f4b18aec3ed561671858, type: 2}
+    fallbackRenderPipelinePath: Assets/Settings/Mobile_RPAsset.asset
+    requiresOpenXr: 0
+    webGlTemplate: PROJECT:FullWindow

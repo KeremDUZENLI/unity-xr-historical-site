@@ -1,0 +1,40 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22488f1e93a2e70409573dfd03209c69, type: 3}
+  m_Name: ParadataLayerConfig
+  m_EditorClassIdentifier: KeremDuzenli.XrHistoricalSite.Runtime::KeremDuzenli.XrHistoricalSite.Runtime.Paradata.ParadataLayerConfig
+  allowIndividualToggle: 1
+  layers:
+  - layerId: extant
+    hierarchyNodeName: G_1_Extant
+    displayLabel: 1. Extant
+    activeColor: {r: 0.16, g: 0.58, b: 0.38, a: 0.92}
+    inactiveColor: {r: 0.18, g: 0.18, b: 0.18, a: 0.8}
+    defaultVisible: 1
+  - layerId: documented
+    hierarchyNodeName: G_2_Documented
+    displayLabel: 2. Documented
+    activeColor: {r: 0.16, g: 0.58, b: 0.38, a: 0.92}
+    inactiveColor: {r: 0.18, g: 0.18, b: 0.18, a: 0.8}
+    defaultVisible: 1
+  - layerId: probable
+    hierarchyNodeName: G_3_Probable
+    displayLabel: 3. Probable
+    activeColor: {r: 0.16, g: 0.58, b: 0.38, a: 0.92}
+    inactiveColor: {r: 0.18, g: 0.18, b: 0.18, a: 0.8}
+    defaultVisible: 1
+  - layerId: hypothetical
+    hierarchyNodeName: G_4_Hypothetical
+    displayLabel: 4. Hypothetical
+    activeColor: {r: 0.16, g: 0.58, b: 0.38, a: 0.92}
+    inactiveColor: {r: 0.18, g: 0.18, b: 0.18, a: 0.8}
+    defaultVisible: 1
