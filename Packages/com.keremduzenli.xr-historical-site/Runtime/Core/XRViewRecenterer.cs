@@ -1,6 +1,4 @@
-using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.XR;
 
 namespace KeremDuzenli.XrHistoricalSite.Runtime.Core
 {
@@ -14,29 +12,26 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Core
             bool forceHeightReset = true,
             float eyeHeightMeters = DefaultEyeHeightMeters)
         {
+            if (cameraOffset == null) return;
+
             Camera mainCamera = Camera.main;
-            float hmdLocalYaw = mainCamera != null ? mainCamera.transform.localEulerAngles.y : 0f;
-            float correctionYaw = targetYaw - hmdLocalYaw;
+            Transform hmdTransform = mainCamera != null ? mainCamera.transform : null;
 
-            if (cameraOffset != null)
+            float parentYaw = cameraOffset.parent != null ? cameraOffset.parent.eulerAngles.y : 0f;
+            float hmdLocalYaw = hmdTransform != null ? hmdTransform.localEulerAngles.y : 0f;
+            float localCorrectionYaw = targetYaw - parentYaw - hmdLocalYaw;
+
+            Quaternion targetLocalRotation = Quaternion.Euler(0f, localCorrectionYaw, 0f);
+            cameraOffset.localRotation = targetLocalRotation;
+
+            if (forceHeightReset)
             {
-                if (forceHeightReset)
-                {
-                    cameraOffset.localPosition = new Vector3(0f, eyeHeightMeters, 0f);
-                }
-
-                cameraOffset.rotation = Quaternion.Euler(0f, correctionYaw, 0f);
-            }
-
-            List<XRInputSubsystem> inputSubsystems = new List<XRInputSubsystem>();
-            SubsystemManager.GetSubsystems(inputSubsystems);
-
-            for (int i = 0; i < inputSubsystems.Count; i++)
-            {
-                if (inputSubsystems[i].running)
-                {
-                    inputSubsystems[i].TryRecenter();
-                }
+                Vector3 hmdLocalPos = hmdTransform != null ? hmdTransform.localPosition : Vector3.zero;
+                Vector3 rotatedHeadOffset = targetLocalRotation * hmdLocalPos;
+                cameraOffset.localPosition = new Vector3(
+                    -rotatedHeadOffset.x,
+                    eyeHeightMeters - rotatedHeadOffset.y,
+                    -rotatedHeadOffset.z);
             }
         }
     }

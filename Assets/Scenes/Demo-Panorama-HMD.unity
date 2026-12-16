@@ -1138,6 +1138,7 @@ GameObject:
   - component: {fileID: 395643740}
   - component: {fileID: 395643739}
   - component: {fileID: 395643738}
+  - component: {fileID: 395643741}
   m_Layer: 0
   m_Name: XR Origin (XR Rig)
   m_TagString: Untagged
@@ -1214,6 +1215,25 @@ MonoBehaviour:
   m_CameraFloorOffsetObject: {fileID: 1630544124}
   m_RequestedTrackingOriginMode: 1
   m_CameraYOffset: 0
+--- !u!114 &395643741
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 395643736}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 91f7534390c53364e80fe90a0203b526, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: KeremDuzenli.XrHistoricalSite.Runtime::KeremDuzenli.XrHistoricalSite.Runtime.Core.XRHeadsetHandoffRecenterer
+  cameraOffset: {fileID: 1630544125}
+  resetHeightAndPosition: 0
+  eyeHeightMeters: 1.7
+  preservePreviousUserYaw: 1
+  removeThresholdSeconds: 1.5
+  donSettleDelaySeconds: 0.35
+  enableManualRecenterInput: 0
 --- !u!1 &465946408
 GameObject:
   m_ObjectHideFlags: 0
