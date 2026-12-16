@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using KeremDuzenli.XrHistoricalSite.Runtime.Panorama;
 
 namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
 {
@@ -7,11 +8,21 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
     {
         public bool? IsMobileOverride { get; }
         public bool? IsLayeredMode { get; }
+        public PanoramaEngineFilter? EngineFilter { get; }
 
         public WebSessionQuery(bool? isMobileOverride, bool? isLayeredMode)
+            : this(isMobileOverride, isLayeredMode, null)
+        {
+        }
+
+        public WebSessionQuery(
+            bool? isMobileOverride,
+            bool? isLayeredMode,
+            PanoramaEngineFilter? engineFilter)
         {
             IsMobileOverride = isMobileOverride;
             IsLayeredMode = isLayeredMode;
+            EngineFilter = engineFilter;
         }
     }
 
@@ -21,7 +32,7 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
         {
             if (string.IsNullOrEmpty(absoluteUrl) || !Uri.TryCreate(absoluteUrl, UriKind.Absolute, out Uri parsedUri))
             {
-                return new WebSessionQuery(null, null);
+                return new WebSessionQuery(null, null, null);
             }
 
             return ParseRawQuery(parsedUri.Query);
@@ -50,7 +61,39 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
                 isLayered = !string.Equals(typeValue, "standard", StringComparison.OrdinalIgnoreCase);
             }
 
-            return new WebSessionQuery(isMobile, isLayered);
+            PanoramaEngineFilter? engineFilter = null;
+            if (parameters.TryGetValue("engine", out string engineValue) && !string.IsNullOrEmpty(engineValue))
+            {
+                engineFilter = ParseEngineFilter(engineValue);
+            }
+
+            return new WebSessionQuery(isMobile, isLayered, engineFilter);
+        }
+
+        private static PanoramaEngineFilter? ParseEngineFilter(string value)
+        {
+            if (string.Equals(value, "primary", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(value, "a", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(value, "preset_a", StringComparison.OrdinalIgnoreCase))
+            {
+                return PanoramaEngineFilter.PrimaryOnly;
+            }
+
+            if (string.Equals(value, "secondary", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(value, "b", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(value, "preset_b", StringComparison.OrdinalIgnoreCase))
+            {
+                return PanoramaEngineFilter.SecondaryOnly;
+            }
+
+            if (string.Equals(value, "both", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(value, "all", StringComparison.OrdinalIgnoreCase) ||
+                string.Equals(value, "primary_secondary", StringComparison.OrdinalIgnoreCase))
+            {
+                return PanoramaEngineFilter.Both;
+            }
+
+            return null;
         }
 
         private static Dictionary<string, string> TokenizeQuery(string rawQuery)

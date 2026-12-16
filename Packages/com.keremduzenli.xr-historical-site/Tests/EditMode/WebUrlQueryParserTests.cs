@@ -1,3 +1,4 @@
+using KeremDuzenli.XrHistoricalSite.Runtime.Panorama;
 using KeremDuzenli.XrHistoricalSite.Runtime.Web;
 using NUnit.Framework;
 
@@ -12,6 +13,7 @@ namespace KeremDuzenli.XrHistoricalSite.Tests
 
             Assert.AreEqual(true, query.IsMobileOverride);
             Assert.AreEqual(false, query.IsLayeredMode);
+            Assert.IsNull(query.EngineFilter);
         }
 
         [Test]
@@ -31,8 +33,10 @@ namespace KeremDuzenli.XrHistoricalSite.Tests
 
             Assert.IsNull(emptyQuery.IsMobileOverride);
             Assert.IsNull(emptyQuery.IsLayeredMode);
+            Assert.IsNull(emptyQuery.EngineFilter);
             Assert.IsNull(invalidQuery.IsMobileOverride);
             Assert.IsNull(invalidQuery.IsLayeredMode);
+            Assert.IsNull(invalidQuery.EngineFilter);
         }
 
         [Test]
@@ -42,6 +46,32 @@ namespace KeremDuzenli.XrHistoricalSite.Tests
 
             Assert.IsNull(query.IsMobileOverride);
             Assert.AreEqual(true, query.IsLayeredMode);
+        }
+
+        [Test]
+        public void ParseFromUrl_PanoramaPrimaryEngine_ResolvesPrimaryOnly()
+        {
+            WebSessionQuery query = WebUrlQueryParser.ParseFromUrl("https://example.org/pano/?device=mobile&engine=primary");
+
+            Assert.AreEqual(true, query.IsMobileOverride);
+            Assert.AreEqual(PanoramaEngineFilter.PrimaryOnly, query.EngineFilter);
+        }
+
+        [Test]
+        public void ParseFromUrl_PanoramaSecondaryEngine_ResolvesSecondaryOnly()
+        {
+            WebSessionQuery query = WebUrlQueryParser.ParseFromUrl("https://example.org/pano/?device=pc&engine=secondary");
+
+            Assert.AreEqual(false, query.IsMobileOverride);
+            Assert.AreEqual(PanoramaEngineFilter.SecondaryOnly, query.EngineFilter);
+        }
+
+        [Test]
+        public void ParseRawQuery_PanoramaBothEngine_ResolvesBoth()
+        {
+            WebSessionQuery query = WebUrlQueryParser.ParseRawQuery("?engine=both");
+
+            Assert.AreEqual(PanoramaEngineFilter.Both, query.EngineFilter);
         }
     }
 }

@@ -69,15 +69,23 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
             return true;
         }
 
-        public PanoramaEngineFilter ToggleEngineFilterLock(PanoramaEngineFilter targetFilter)
+        public bool SelectViewpoint(int viewpointIndex, bool useSecondary)
         {
-            if (TotalSteps == 0) return ActiveFilter;
+            if (TotalSteps == 0 || viewpointIndex < 0 || viewpointIndex >= ViewpointCount) return false;
+            if (!IsEngineAllowed(useSecondary)) return false;
 
-            ActiveFilter = ActiveFilter == targetFilter
-                ? PanoramaEngineFilter.Both
-                : targetFilter;
+            int previousViewpoint = CurrentViewpointIndex;
+            SequenceIndex = (viewpointIndex * 2) + (useSecondary ? 1 : 0);
+            return CurrentViewpointIndex != previousViewpoint;
+        }
 
+        public void SetEngineFilter(PanoramaEngineFilter targetFilter)
+        {
+            if (TotalSteps == 0) return;
+
+            ActiveFilter = targetFilter;
             int viewpointIndex = CurrentViewpointIndex;
+
             if (ActiveFilter == PanoramaEngineFilter.PrimaryOnly)
             {
                 SequenceIndex = viewpointIndex * 2;
@@ -86,7 +94,16 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
             {
                 SequenceIndex = (viewpointIndex * 2) + 1;
             }
+        }
 
+        public PanoramaEngineFilter ToggleEngineFilterLock(PanoramaEngineFilter targetFilter)
+        {
+            if (TotalSteps == 0) return ActiveFilter;
+
+            PanoramaEngineFilter nextFilter = ActiveFilter == targetFilter
+                ? PanoramaEngineFilter.Both
+                : targetFilter;
+            SetEngineFilter(nextFilter);
             return ActiveFilter;
         }
     }

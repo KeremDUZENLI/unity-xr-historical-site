@@ -12,28 +12,28 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e52b88d6cc24ec942a7d61529d9cedee, type: 3}
   m_Name: PanoramaDatasetConfig
   m_EditorClassIdentifier: KeremDuzenli.XrHistoricalSite.Runtime::KeremDuzenli.XrHistoricalSite.Runtime.Panorama.PanoramaDatasetConfig
-  primaryEngineLabel: Preset A
-  secondaryEngineLabel: Preset B
+  primaryEngineLabel: Daylight
+  secondaryEngineLabel: Sunset
   slideDurationSeconds: 5
   longPressLockSeconds: 4
   viewpoints:
-  - viewpointLabel: Viewpoint 1
-    primaryTexture: {fileID: 0}
-    secondaryTexture: {fileID: 0}
+  - viewpointLabel: 1. Front Courtyard
+    primaryTexture: {fileID: 2800000, guid: fb5ee77483a74c74e948954b4165ef14, type: 3}
+    secondaryTexture: {fileID: 2800000, guid: 0a0544aa2b9bee8469219a806df0d72e, type: 3}
     startYaw: 0
-  - viewpointLabel: Viewpoint 2
-    primaryTexture: {fileID: 0}
-    secondaryTexture: {fileID: 0}
+  - viewpointLabel: 2. Front Right
+    primaryTexture: {fileID: 2800000, guid: dbbed0f9b1737f84b80a514e85888cff, type: 3}
+    secondaryTexture: {fileID: 2800000, guid: 0ef92ad8c7d682d40880058f0a7a0304, type: 3}
     startYaw: 0
-  - viewpointLabel: Viewpoint 3
-    primaryTexture: {fileID: 0}
-    secondaryTexture: {fileID: 0}
+  - viewpointLabel: 3. Back Exterior
+    primaryTexture: {fileID: 2800000, guid: 35a61b8966cf00f4d962b4066fc7fdda, type: 3}
+    secondaryTexture: {fileID: 2800000, guid: 89afda1a0a792544d8161a1b60ad5806, type: 3}
     startYaw: 0
-  - viewpointLabel: Viewpoint 4
-    primaryTexture: {fileID: 0}
-    secondaryTexture: {fileID: 0}
+  - viewpointLabel: 4. Interior Nave
+    primaryTexture: {fileID: 2800000, guid: 7e3a17fee0d531a44a90612744190cef, type: 3}
+    secondaryTexture: {fileID: 2800000, guid: 61a96349405a6b3498461a07e3b4b52e, type: 3}
     startYaw: 0
-  - viewpointLabel: Viewpoint 5
-    primaryTexture: {fileID: 0}
-    secondaryTexture: {fileID: 0}
+  - viewpointLabel: 5. Interior Tower
+    primaryTexture: {fileID: 2800000, guid: a6cdc8da259b53146b9288265a7e2045, type: 3}
+    secondaryTexture: {fileID: 2800000, guid: b1c77d9513abcc641a169357d53e52ea, type: 3}
     startYaw: 0

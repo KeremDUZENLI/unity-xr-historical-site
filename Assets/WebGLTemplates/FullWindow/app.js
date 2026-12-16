@@ -8,14 +8,22 @@ const UnityWebGLBootstrap = (() => {
 
   let resizeRafId = null;
 
+  function isPanoramaBuild(currentParams) {
+    const productName = (container.dataset.productName || "").toLowerCase();
+    return productName.includes("panorama") || currentParams.has("engine");
+  }
+
   function normalizeExperimentUrl() {
     const currentParams = new URLSearchParams(window.location.search);
     const detectedDevice = isMobileEnvironment() ? "mobile" : "pc";
-    const resolvedType = resolveExperimentType(currentParams);
-
     const canonicalParams = new URLSearchParams();
     canonicalParams.set("device", detectedDevice);
-    canonicalParams.set("type", resolvedType);
+
+    if (isPanoramaBuild(currentParams)) {
+      canonicalParams.set("engine", resolvePanoramaEngine(currentParams));
+    } else {
+      canonicalParams.set("type", resolveExperimentType(currentParams));
+    }
 
     const nextUrl = `${window.location.origin}${window.location.pathname}?${canonicalParams.toString()}`;
     if (window.location.href !== nextUrl) {
@@ -33,6 +41,13 @@ const UnityWebGLBootstrap = (() => {
   function resolveExperimentType(queryParams) {
     const explicitType = (queryParams.get("type") || "").toLowerCase();
     return explicitType === "standard" ? "standard" : "layered";
+  }
+
+  function resolvePanoramaEngine(queryParams) {
+    const explicitEngine = (queryParams.get("engine") || "").toLowerCase();
+    if (explicitEngine === "primary" || explicitEngine === "a") return "primary";
+    if (explicitEngine === "secondary" || explicitEngine === "b") return "secondary";
+    return "both";
   }
 
   function updateOrientationOverlay() {

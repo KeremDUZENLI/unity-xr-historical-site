@@ -1,4 +1,5 @@
 using KeremDuzenli.XrHistoricalSite.Runtime.Core;
+using KeremDuzenli.XrHistoricalSite.Runtime.Panorama;
 using KeremDuzenli.XrHistoricalSite.Runtime.Paradata;
 using KeremDuzenli.XrHistoricalSite.Runtime.UI;
 using UnityEngine;
@@ -9,6 +10,7 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
     {
         [SerializeField] private ParadataLayerSwitcher layerSwitcher;
         [SerializeField] private InstructionScreenController instructionScreen;
+        [SerializeField] private PanoramaSessionController panoramaController;
 
         private void Awake()
         {
@@ -20,6 +22,11 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
             if (instructionScreen == null)
             {
                 instructionScreen = FindFirstObjectByType<InstructionScreenController>();
+            }
+
+            if (panoramaController == null)
+            {
+                panoramaController = FindFirstObjectByType<PanoramaSessionController>();
             }
 
             ApplyUrlQueryParameters();
@@ -38,6 +45,11 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Web
             if (query.IsLayeredMode.HasValue)
             {
                 ApplyReconstructionType(query.IsLayeredMode.Value);
+            }
+
+            if (query.EngineFilter.HasValue && panoramaController != null)
+            {
+                panoramaController.ApplyExternalEngineFilter(query.EngineFilter.Value);
             }
 #endif
         }

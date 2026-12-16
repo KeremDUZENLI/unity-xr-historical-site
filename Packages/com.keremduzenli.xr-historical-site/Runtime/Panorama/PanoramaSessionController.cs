@@ -14,6 +14,15 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
         [SerializeField] private PanoramaDatasetConfig datasetConfig;
         [SerializeField] private Material skyboxMaterial;
         [SerializeField] private PanoramaHudController matrixHud;
+        [SerializeField] private PanoramaWebLookController webLookController;
+
+        [Header("Optional Web Navigation Buttons")]
+        [SerializeField] private Transform previousButton;
+        [SerializeField] private Transform nextButton;
+        [SerializeField] private Transform timerToggleButton;
+        [SerializeField] private Transform recenterButton;
+        [SerializeField] private Transform gyroToggleButton;
+        [SerializeField] private Transform exitButton;
 
         private const float MaxFrameDeltaSeconds = 0.1f;
         private const float ThumbstickThreshold = 0.6f;
@@ -64,6 +73,11 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
                 matrixHud = FindFirstObjectByType<PanoramaHudController>(FindObjectsInactive.Include);
             }
 
+            if (webLookController == null)
+            {
+                webLookController = FindFirstObjectByType<PanoramaWebLookController>(FindObjectsInactive.Include);
+            }
+
             if (skyboxMaterial != null)
             {
                 runtimeSkybox = new Material(skyboxMaterial);
@@ -71,10 +85,22 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
             }
 
             SetupInputs();
+            BindOptionalWebButtons();
         }
 
         private IEnumerator Start()
         {
+            if (matrixHud != null && datasetConfig != null)
+            {
+                matrixHud.SetRowLabels(datasetConfig.primaryEngineLabel, datasetConfig.secondaryEngineLabel);
+                matrixHud.BindCellClicks(SelectViewpoint);
+            }
+
+            if (gyroToggleButton != null)
+            {
+                gyroToggleButton.gameObject.SetActive(MobilePlatformContext.IsMobile);
+            }
+
             isAutoTimerActive = false;
             remainingSeconds = SlideDurationSeconds;
             ApplyCurrentSequence(resetViewDirection: true);
@@ -128,12 +154,48 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
             }
         }
 
+        public void ApplyExternalEngineFilter(PanoramaEngineFilter targetFilter)
+        {
+            persistentEngineFilter = targetFilter;
+            if (sequenceState == null) return;
+
+            sequenceState.SetEngineFilter(targetFilter);
+            ResetTimerIfActive();
+            ApplyCurrentSequence(resetViewDirection: false);
+        }
+
+        public void StepNext() => StepSequence(1);
+
+        public void StepPrevious() => StepSequence(-1);
+
+        public void ToggleAutoTimer()
+        {
+            if (isAutoTimerActive) StopAutoTimer();
+            else StartAutoTimer();
+        }
+
+        public void SelectViewpoint(int viewpointIndex, bool useSecondary)
+        {
+            if (sequenceState == null || sequenceState.TotalSteps == 0) return;
+            if (!sequenceState.IsEngineAllowed(useSecondary)) return;
+
+            bool viewpointChanged = sequenceState.SelectViewpoint(viewpointIndex, useSecondary);
+            ResetTimerIfActive();
+            ApplyCurrentSequence(resetViewDirection: viewpointChanged);
+        }
+
         public void ResetCameraToStartDirection()
         {
             float targetYaw = 0f;
             if (datasetConfig != null && sequenceState.CurrentViewpointIndex < datasetConfig.viewpoints.Count)
             {
                 targetYaw = datasetConfig.viewpoints[sequenceState.CurrentViewpointIndex].startYaw;
+            }
+
+            if (webLookController != null)
+            {
+                webLookController.ResetLook(targetYaw);
+                return;
             }
 
             XRViewRecenterer.Recenter(cameraOffset, targetYaw, forceHeightReset: false);
@@ -165,6 +227,16 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
         private float LongPressDurationSeconds => datasetConfig != null && datasetConfig.longPressLockSeconds > 0f
             ? datasetConfig.longPressLockSeconds
             : 4.0f;
+
+        private void BindOptionalWebButtons()
+        {
+            UIButtonBinder.Bind(previousButton, StepPrevious);
+            UIButtonBinder.Bind(nextButton, StepNext);
+            UIButtonBinder.Bind(timerToggleButton, ToggleAutoTimer);
+            UIButtonBinder.Bind(recenterButton, ResetCameraToStartDirection);
+            UIButtonBinder.Bind(gyroToggleButton, () => webLookController?.ToggleGyroscope());
+            UIButtonBinder.Bind(exitButton, WebPortalNavigator.QuitToPortal);
+        }
 
         private void HandleEngineButtonsAndLongPress()
         {

@@ -1,3 +1,5 @@
+using System;
+using KeremDuzenli.XrHistoricalSite.Runtime.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -33,6 +35,34 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Panorama
         private void Awake()
         {
             CacheCellLetters();
+        }
+
+        public void BindCellClicks(Action<int, bool> onCellSelected)
+        {
+            if (cellBackgrounds == null || onCellSelected == null) return;
+
+            int halfCount = cellBackgrounds.Length / 2;
+            for (int i = 0; i < cellBackgrounds.Length; i++)
+            {
+                if (cellBackgrounds[i] == null) continue;
+
+                bool isSecondary = i >= halfCount;
+                int viewpointIndex = isSecondary ? i - halfCount : i;
+                UIButtonBinder.Bind(cellBackgrounds[i].transform, () => onCellSelected.Invoke(viewpointIndex, isSecondary));
+            }
+        }
+
+        public void SetRowLabels(string primaryLabel, string secondaryLabel)
+        {
+            if (primaryRowLabel != null && !string.IsNullOrEmpty(primaryLabel))
+            {
+                primaryRowLabel.text = primaryLabel;
+            }
+
+            if (secondaryRowLabel != null && !string.IsNullOrEmpty(secondaryLabel))
+            {
+                secondaryRowLabel.text = secondaryLabel;
+            }
         }
 
         public void UpdateHud(
