@@ -13,22 +13,9 @@ MonoBehaviour:
   m_Name: InstructionContentConfig
   m_EditorClassIdentifier: KeremDuzenli.XrHistoricalSite.Runtime::KeremDuzenli.XrHistoricalSite.Runtime.UI.InstructionContentConfig
   siteDisplayName: Historical Site Walkthrough
-  mobileControlsBody: 'Left Joystick<pos=260>: Move Forward, Back, Left, Right
-
-    Screen
-    Drag<pos=260>: Look & Aim Around
-
-    Sprint Button<pos=260>: Toggle to Sprint
-
-    Jump
-    Button<pos=260>: Tap to Jump'
-  mobileLayersBody: 'Historical Reconstruction Layers
-
-
-    Top Bar Buttons<pos=280>:
-    Tap to Toggle Layers 1 / 2 / 3 / 4
-
-    Layer 1 & 2<pos=280>: Extant Ruins &
-    Documented Data
-
-    Layer 3 & 4<pos=280>: Probable & Hypothetical Parts'
+  mobileControlsBody: "\u2022 Left Joystick<pos=260>: Move Forward, Back, Left, Right\n\u2022
+    Screen Drag<pos=260>: Look & Aim Around\n\u2022 Sprint Button<pos=260>: Toggle
+    to Sprint\n\u2022 Jump Button<pos=260>: Tap to Jump"
+  mobileLayersBody: "Historical Reconstruction Layers\n\n\u2022 Top Bar Buttons<pos=280>:
+    Tap to Toggle Layers 1 / 2 / 3 / 4\n\u2022 Layer 1 & 2<pos=280>: Extant Ruins
+    & Documented Data\n\u2022 Layer 3 & 4<pos=280>: Probable & Hypothetical Parts"
