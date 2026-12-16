@@ -10,6 +10,9 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Tour
         [Header("Guided Waypoints")]
         [SerializeField] private GameObject[] waypoints;
 
+        [Header("Free Roam Unlocks")]
+        [SerializeField] private Behaviour[] freeRoamBehaviours;
+
         [Header("Completion Screen")]
         [SerializeField] private GameObject completionScreen;
         [SerializeField] private Transform restartButton;
@@ -49,6 +52,8 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Tour
 
         private void Start()
         {
+            SetFreeRoamBehavioursEnabled(false);
+
             if (completionScreen != null)
             {
                 Transform resolvedRestart = restartButton != null ? restartButton : completionScreen.transform.Find("PageCompletion/ButtonRestart");
@@ -96,7 +101,21 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Tour
                 completionScreen.SetActive(false);
             }
 
+            SetFreeRoamBehavioursEnabled(true);
             SetPlayerMovementActive(true);
+        }
+
+        private void SetFreeRoamBehavioursEnabled(bool enabled)
+        {
+            if (freeRoamBehaviours == null) return;
+
+            for (int i = 0; i < freeRoamBehaviours.Length; i++)
+            {
+                if (freeRoamBehaviours[i] != null)
+                {
+                    freeRoamBehaviours[i].enabled = enabled;
+                }
+            }
         }
 
         private void UpdateWaypointVisibility()
