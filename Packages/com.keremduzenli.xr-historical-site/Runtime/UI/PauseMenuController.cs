@@ -138,7 +138,7 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return false;
 
-            return XRSimulatorContext.IsActive
+            return xrLocomotion != null
                 ? (keyboard.digit5Key.wasPressedThisFrame || keyboard.digit9Key.wasPressedThisFrame)
                 : keyboard.escapeKey.wasPressedThisFrame;
         }

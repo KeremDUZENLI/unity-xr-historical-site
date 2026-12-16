@@ -185,14 +185,14 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
             }
         }
 
-        private static bool WasKeyboardAdvanceReleased()
+        private bool WasKeyboardAdvanceReleased()
         {
             if (MobilePlatformContext.IsMobile) return false;
 
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null) return false;
 
-            return XRSimulatorContext.IsActive
+            return xrLocomotion != null
                 ? (keyboard.digit6Key.wasReleasedThisFrame || keyboard.digit8Key.wasReleasedThisFrame)
                 : keyboard.spaceKey.wasReleasedThisFrame;
         }
