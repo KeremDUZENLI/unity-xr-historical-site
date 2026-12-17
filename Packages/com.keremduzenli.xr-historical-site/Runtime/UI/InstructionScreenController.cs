@@ -33,15 +33,21 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
         [Header("Player Reference")]
         [SerializeField] private GameObject playerObject;
 
+        private static readonly Color DefaultActiveButtonColor = new Color(0.00f, 0.45f, 0.85f, 1.00f);
+        private static readonly Color InactiveButtonColor = new Color(0.28f, 0.30f, 0.34f, 0.90f);
+
         private GameObject[] allPages;
         private int currentPageIndex;
         private PlayerInput playerInput;
         private Behaviour locomotionReceiverBehaviour;
         private Transform xrLocomotion;
         private Transform cameraOffset;
-        private InputAction advanceAction;
+        private InputAction nextPageAction;
+        private InputAction previousPageAction;
         private Button previousButtonComponent;
+        private Image previousButtonImage;
         private CanvasGroup previousButtonCanvasGroup;
+        private Color activeButtonColor = DefaultActiveButtonColor;
 
         private void Awake()
         {
@@ -59,19 +65,36 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
             xrLocomotion = playerObject.transform.Find("Locomotion");
             cameraOffset = playerObject.transform.Find("Camera Offset");
 
-            advanceAction = new InputAction("AdvanceInstruction", InputActionType.Button);
-            advanceAction.AddBinding("<XRController>{RightHand}/{PrimaryButton}");
-            advanceAction.AddBinding("<XRController>{LeftHand}/{PrimaryButton}");
+            if (xrLocomotion != null)
+            {
+                nextPageAction = new InputAction("InstructionNext", InputActionType.Button);
+                nextPageAction.AddBinding("<XRController>{RightHand}/{PrimaryButton}");
+
+                previousPageAction = new InputAction("InstructionPrevious", InputActionType.Button);
+                previousPageAction.AddBinding("<XRController>{LeftHand}/{PrimaryButton}");
+            }
 
             UIButtonBinder.Bind(previousButton, PreviousPage);
             UIButtonBinder.Bind(nextButton, AdvancePage);
         }
 
-        private void OnEnable() => advanceAction?.Enable();
+        private void OnEnable()
+        {
+            nextPageAction?.Enable();
+            previousPageAction?.Enable();
+        }
 
-        private void OnDisable() => advanceAction?.Disable();
+        private void OnDisable()
+        {
+            nextPageAction?.Disable();
+            previousPageAction?.Disable();
+        }
 
-        private void OnDestroy() => advanceAction?.Dispose();
+        private void OnDestroy()
+        {
+            nextPageAction?.Dispose();
+            previousPageAction?.Dispose();
+        }
 
         private IEnumerator Start()
         {
@@ -85,10 +108,23 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
 
         private void Update()
         {
-            bool actionReleased = advanceAction != null && advanceAction.WasReleasedThisFrame();
-            if (actionReleased || WasKeyboardAdvanceReleased())
+            if (xrLocomotion == null) return;
+
+            Keyboard keyboard = Keyboard.current;
+
+            bool nextReleased = (nextPageAction != null && nextPageAction.WasReleasedThisFrame()) ||
+                                (keyboard != null && keyboard.digit8Key.wasReleasedThisFrame);
+            if (nextReleased)
             {
                 AdvancePage();
+                return;
+            }
+
+            bool previousReleased = (previousPageAction != null && previousPageAction.WasReleasedThisFrame()) ||
+                                    (keyboard != null && keyboard.digit6Key.wasReleasedThisFrame);
+            if (previousReleased)
+            {
+                PreviousPage();
             }
         }
 
@@ -163,16 +199,26 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
                     ?? transform.Find("ButtonNext");
             }
 
+            if (nextButton != null)
+            {
+                Image nextImage = nextButton.GetComponent<Image>();
+                if (nextImage != null)
+                {
+                    activeButtonColor = nextImage.color;
+                }
+
+                if (nextButtonLabel == null)
+                {
+                    nextButtonLabel = nextButton.GetComponentInChildren<TMP_Text>(true);
+                }
+            }
+
             if (previousButton != null)
             {
                 previousButtonComponent = previousButton.GetComponent<Button>();
+                previousButtonImage = previousButton.GetComponent<Image>();
                 previousButtonCanvasGroup = previousButton.GetComponent<CanvasGroup>()
                     ?? previousButton.gameObject.AddComponent<CanvasGroup>();
-            }
-
-            if (nextButtonLabel == null && nextButton != null)
-            {
-                nextButtonLabel = nextButton.GetComponentInChildren<TMP_Text>(true);
             }
         }
 
@@ -183,18 +229,6 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
             {
                 locomotionReceiverBehaviour.enabled = active;
             }
-        }
-
-        private bool WasKeyboardAdvanceReleased()
-        {
-            if (MobilePlatformContext.IsMobile) return false;
-
-            Keyboard keyboard = Keyboard.current;
-            if (keyboard == null) return false;
-
-            return xrLocomotion != null
-                ? (keyboard.digit6Key.wasReleasedThisFrame || keyboard.digit8Key.wasReleasedThisFrame)
-                : keyboard.spaceKey.wasReleasedThisFrame;
         }
 
         private void CacheOriginalPages()
@@ -276,9 +310,14 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
                 previousButtonComponent.interactable = canGoBack;
             }
 
+            if (previousButtonImage != null)
+            {
+                previousButtonImage.color = canGoBack ? activeButtonColor : InactiveButtonColor;
+            }
+
             if (previousButtonCanvasGroup != null)
             {
-                previousButtonCanvasGroup.alpha = canGoBack ? 1.0f : 0.35f;
+                previousButtonCanvasGroup.alpha = canGoBack ? 1.0f : 0.55f;
                 previousButtonCanvasGroup.blocksRaycasts = canGoBack;
             }
 
@@ -289,15 +328,20 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.UI
 
             if (pageIndicatorText != null && pages.Length > 0)
             {
-                string actionPrompt = xrLocomotion != null
-                    ? $"Press A / X or select {buttonWord}"
-                    : (MobilePlatformContext.IsMobile
-                        ? $"Tap {buttonWord} to Continue"
-                        : $"Press SPACE or click {buttonWord}");
-
-                if (MobilePlatformContext.IsMobile && isLastPage)
+                string actionPrompt;
+                if (xrLocomotion != null)
                 {
-                    actionPrompt = "Tap Start to Begin";
+                    actionPrompt = canGoBack
+                        ? $"X: Previous  |  A: {buttonWord}"
+                        : $"Press A or Select {buttonWord}";
+                }
+                else if (MobilePlatformContext.IsMobile)
+                {
+                    actionPrompt = $"Tap {buttonWord}";
+                }
+                else
+                {
+                    actionPrompt = $"Click {buttonWord}";
                 }
 
                 pageIndicatorText.text = $"{actionPrompt}\n<size=18><color=#AAAAAA>{currentPageIndex + 1} / {pages.Length}</color></size>";
