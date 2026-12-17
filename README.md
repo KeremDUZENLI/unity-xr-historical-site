@@ -10,12 +10,12 @@ Site-specific content is decoupled from runtime scripts via four `ScriptableObje
 Assets > Create > XR Historical Site
 ```
 
-| Asset | Role | Consumer |
-| :--- | :--- | :--- |
-| `BuildCatalogConfig` | Multi-platform build profiles (Android OpenXR, WebGL), scenes, URP assets, bundle IDs | `BuildProfileWindow` |
-| `ParadataLayerConfig` | Stratigraphic reconstruction layers (Extant, Documented, Probable, Hypothetical) | `ParadataLayerSwitcher` |
-| `InstructionContentConfig` | Platform-adaptive onboarding text (PC, Mobile, HMD) | `InstructionScreenController` |
-| `PanoramaDatasetConfig` | Stereo 360° viewpoint pairs, renderer labels, slide timer, long-press lock duration | `PanoramaSessionController` |
+| Asset                      | Role                                                                                  | Consumer                      |
+| :------------------------- | :------------------------------------------------------------------------------------ | :---------------------------- |
+| `BuildCatalogConfig`       | Multi-platform build profiles (Android OpenXR, WebGL), scenes, URP assets, bundle IDs | `BuildProfileWindow`          |
+| `ParadataLayerConfig`      | Stratigraphic reconstruction layers (Extant, Documented, Probable, Hypothetical)      | `ParadataLayerSwitcher`       |
+| `InstructionContentConfig` | Platform-adaptive onboarding text (PC, Mobile, HMD)                                   | `InstructionScreenController` |
+| `PanoramaDatasetConfig`    | Stereo 360° viewpoint pairs, renderer labels, slide timer, long-press lock duration   | `PanoramaSessionController`   |
 
 ### Repository Layout
 
@@ -47,12 +47,12 @@ Window > Package Manager > + > Add package from git URL
 
 ## Demo Scenes & Editor Setup
 
-| Scene | Target | Purpose |
-| :--- | :--- | :--- |
-| `Demo-Interactive-HMD` | Android (Quest 2) | 3D walkthrough with teleportation, 4-layer paradata HUD, waypoint tour, and headset handoff recentering |
-| `Demo-Interactive-WEB` | WebGL (PC / Mobile) | Browser walkthrough with URL routing (`?device=pc\|mobile&type=standard\|layered`) |
-| `Demo-Panorama-HMD` | Android (Quest 2) | Stereo 360° A/B comparison (Daylight vs. Sunset) with head-locked matrix HUD and single-engine lock |
-| `Demo-Panorama-WEB` | Editor Staging | Dual-sun camera rig for exporting stereo 360° datasets via `Export > Image` |
+| Scene                  | Target              | Purpose                                                                                                 |
+| :--------------------- | :------------------ | :------------------------------------------------------------------------------------------------------ |
+| `Demo-Interactive-HMD` | Android (Quest 2)   | 3D walkthrough with teleportation, 4-layer paradata HUD, waypoint tour, and headset handoff recentering |
+| `Demo-Interactive-WEB` | WebGL (PC / Mobile) | Browser walkthrough with URL routing (`?device=pc\|mobile&type=standard\|layered`)                      |
+| `Demo-Panorama-HMD`    | Android (Quest 2)   | Stereo 360° A/B comparison (Daylight vs. Sunset) with head-locked matrix HUD and single-engine lock     |
+| `Demo-Panorama-WEB`    | Editor Staging      | Dual-sun camera rig for exporting stereo 360° datasets via `Export > Image`                             |
 
 ### XR Simulator Toggle
 
@@ -68,14 +68,14 @@ Edit > Project Settings > XR Plug-in Management > XR Interaction Toolkit
 
 ## Controls
 
-| Action | PC (WebGL) | Mobile (WebGL) | Quest 2 HMD (Editor Simulator) |
-| :--- | :--- | :--- | :--- |
-| **Instruction Pages** | Click **Previous / Next** | Tap **Previous / Next** | `X` (`6`) Previous, `A` (`8`) Next, or Trigger on **Previous / Next** |
-| **Move / Turn** | `WASD` + Mouse | On-screen Joystick + Drag | Left / Right Thumbstick + Teleport |
-| **Paradata Layers** | Keys `1`–`4`, `Q` / `E`, or UI pills | Tap top bar pills | Left / Right Grip or Trigger on World Space pills |
-| **Pause Menu** | `Esc` | Top-right Pause button | `B` / `Y` (`5` / `9`) |
-| **Panorama Navigation** | Matrix buttons / Timer toggle | Matrix buttons / Gyro & Timer | Right Stick (`J`/`L`), `A`/`B` (`8`/`9`, hold 4 s to lock), Trigger/Grip (`0`/`-`) |
-| **Recenter View** | — | — | Automatic on headset handoff, Right Stick Click, or `M` |
+| Action                  | PC (WebGL)                           | Mobile (WebGL)                | Quest 2 HMD (Editor Simulator)                                                     |
+| :---------------------- | :----------------------------------- | :---------------------------- | :--------------------------------------------------------------------------------- |
+| **Instruction Pages**   | Click **Previous / Next**            | Tap **Previous / Next**       | `X` (`6`) Previous, `A` (`8`) Next, or Trigger on **Previous / Next**              |
+| **Move / Turn**         | `WASD` + Mouse                       | On-screen Joystick + Drag     | Left / Right Thumbstick + Teleport                                                 |
+| **Paradata Layers**     | Keys `1`–`4`, `Q` / `E`, or UI pills | Tap top bar pills             | Left / Right Grip or Trigger on World Space pills                                  |
+| **Pause Menu**          | `Esc`                                | Top-right Pause button        | `B` / `Y` (`5` / `9`)                                                              |
+| **Panorama Navigation** | Matrix buttons / Timer toggle        | Matrix buttons / Gyro & Timer | Right Stick (`J`/`L`), `A`/`B` (`8`/`9`, hold 4 s to lock), Trigger/Grip (`0`/`-`) |
+| **Recenter View**       | —                                    | —                             | Automatic on headset handoff, Right Stick Click, or `M`                            |
 
 ## Automated Verification
 
@@ -156,14 +156,11 @@ adb -s "$H1" shell wm density reset
 
 # Mirror left-eye 16:9 crop
 scrcpy -s "$H1" --window-title "Quest2 ($H1)" --crop 1600:900:2017:510 --max-size 1600 --video-bit-rate 25M --max-fps 60 --no-audio
-
-# Remote recenter between participants (when prox_close is active)
-adb -s "$H1" shell input keyevent KEYCODE_M
 ```
 
 ## License & Citation
 
-Released under the **MIT License** (see `LICENSE`). If you use this software in academic work, please cite the accompanying *SoftwareX* article:
+Released under the **MIT License** (see `LICENSE`). If you use this software in academic work, please cite the accompanying _SoftwareX_ article:
 
 ```bibtex
 @article{2027modularunitypackage,
