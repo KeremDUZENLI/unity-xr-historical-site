@@ -4,8 +4,8 @@ Modular Unity 6 (URP, OpenXR, WebGL) package and reference project for cross-dev
 
 ## Live Demo & Downloads
 
-- **Meta Quest 2:** [Latest Release (`v1.0.0`)](https://github.com/KeremDUZENLI/unity-xr-historical-site/releases/latest)
 - **Web Version:** [keremduzenli.github.io/unity-xr-historical-site](https://keremduzenli.github.io/unity-xr-historical-site/)
+- **MetaQuest 2:** [Latest Release](https://github.com/KeremDUZENLI/unity-xr-historical-site/releases/latest)
 
 | Mode            | Variant           | PC URL                                                                                                                           | Mobile URL                                                                                                                               |
 | :-------------- | :---------------- | :------------------------------------------------------------------------------------------------------------------------------- | :--------------------------------------------------------------------------------------------------------------------------------------- |
