@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>XR Historical Site Demo</title>
+    <link rel="icon" type="image/svg+xml" href="Demo-Portal/icon_site.svg" />
+    <link rel="stylesheet" href="Demo-Portal/style.css" />
+  </head>
+  <body>
+    <main class="portal-wrapper">
+      <header class="hero">
+        <img
+          class="site-emblem"
+          src="Demo-Portal/icon_site.svg"
+          alt="Historical Site"
+        />
+        <div class="hero-text">
+          <h1>XR Historical Site</h1>
+          <p class="subtitle">Virtual Heritage Reconstruction</p>
+        </div>
+      </header>
+
+      <section class="portal-grid">
+        <a
+          id="panorama-link"
+          class="portal-card"
+          href="Demo-Panorama-WEB/index.html"
+        >
+          <img
+            class="card-icon"
+            src="Demo-Portal/icon_panorama.svg"
+            alt="360 Panorama"
+          />
+          <h2>360° Panoramas</h2>
+          <p>Compare Daylight and Sunset renders across five viewpoints</p>
+        </a>
+
+        <a
+          id="interactive-link"
+          class="portal-card"
+          href="Demo-Interactive-WEB/index.html"
+        >
+          <img
+            class="card-icon"
+            src="Demo-Portal/icon_interactive.svg"
+            alt="Interactive Walkthrough"
+          />
+          <h2>Interactive 3D</h2>
+          <p>Explore the real-time layered WebGL reconstruction</p>
+        </a>
+      </section>
+
+      <footer>&copy; 2026 Kerem Düzenli</footer>
+    </main>
+
+    <script src="Demo-Portal/portal.js"></script>
+  </body>
+</html>
