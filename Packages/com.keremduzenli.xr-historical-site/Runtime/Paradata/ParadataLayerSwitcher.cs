@@ -56,6 +56,7 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Paradata
         private InputAction xrRightStickClickAction;
 
         private InstructionScreenController cachedInstructionScreen;
+        private bool isXrScene;
         private bool wasThumbstickChordActive;
         private bool wasLeftGripPressed;
         private bool wasRightGripPressed;
@@ -69,9 +70,14 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Paradata
 
         private void Awake()
         {
+            isXrScene = ResolveIsXrScene();
             InitializeLayerState();
             ResolveHierarchyReferences();
-            SetupXrInputs();
+
+            if (isXrScene)
+            {
+                SetupXrInputs();
+            }
         }
 
         private void Start()
@@ -117,26 +123,33 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Paradata
 
         private void Update()
         {
-            HandleMasterLayerToggleChord();
+            if (isXrScene)
+            {
+                HandleMasterLayerToggleChord();
+            }
+
             SyncBarVisibilityWithModals();
 
             if (!persistentLayerFeatureEnabled) return;
 
-            bool xrLeftGrip = WasXrGripPressedThisFrame(XRNode.LeftHand, ref wasLeftGripPressed);
-            bool xrRightGrip = WasXrGripPressedThisFrame(XRNode.RightHand, ref wasRightGripPressed);
+            bool xrLeftGrip = isXrScene && WasXrGripPressedThisFrame(XRNode.LeftHand, ref wasLeftGripPressed);
+            bool xrRightGrip = isXrScene && WasXrGripPressedThisFrame(XRNode.RightHand, ref wasRightGripPressed);
 
             if (IsModalOpen()) return;
 
-            if (WasPressed(xrStepBackwardAction) || xrLeftGrip)
+            if (isXrScene)
             {
-                StepLayerBackward();
-                return;
-            }
+                if (WasPressed(xrStepBackwardAction) || xrLeftGrip)
+                {
+                    StepLayerBackward();
+                    return;
+                }
 
-            if (WasPressed(xrStepForwardAction) || xrRightGrip)
-            {
-                StepLayerForward();
-                return;
+                if (WasPressed(xrStepForwardAction) || xrRightGrip)
+                {
+                    StepLayerForward();
+                    return;
+                }
             }
 
             HandleKeyboardShortcuts();
@@ -199,6 +212,22 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Paradata
             ApplyLayerVisibility();
         }
 
+        private bool ResolveIsXrScene()
+        {
+            if (GetComponentInParent<HeadLockedCanvas>() != null)
+            {
+                return true;
+            }
+
+            if (FindFirstObjectByType<XRHeadsetHandoffRecenterer>(FindObjectsInactive.Include) != null)
+            {
+                return true;
+            }
+
+            GameObject player = GameObject.FindWithTag("Player");
+            return player != null && player.transform.Find("Locomotion") != null;
+        }
+
         private void InitializeLayerState()
         {
             int count = ResolveLayerCount();
@@ -218,12 +247,14 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Paradata
             Keyboard keyboard = Keyboard.current;
             if (keyboard == null || layerState == null) return;
 
-            if (XRSimulatorContext.IsActive)
+            if (isXrScene)
             {
                 if (keyboard.digit3Key.wasPressedThisFrame) StepLayerBackward();
                 else if (keyboard.minusKey.wasPressedThisFrame) StepLayerForward();
                 return;
             }
+
+            if (MobilePlatformContext.IsMobile) return;
 
             int shortcutLimit = Mathf.Min(layerState.LayerCount, LayerNumberKeys.Length);
             for (int i = 0; i < shortcutLimit; i++)
@@ -244,7 +275,7 @@ namespace KeremDuzenli.XrHistoricalSite.Runtime.Paradata
             bool isLeftDown = IsThumbstickClickPressed(xrLeftStickClickAction, XRNode.LeftHand);
             bool isRightDown = IsThumbstickClickPressed(xrRightStickClickAction, XRNode.RightHand);
             Keyboard keyboard = Keyboard.current;
-            bool isSimChordDown = XRSimulatorContext.IsActive && keyboard != null && keyboard.bKey.isPressed && keyboard.mKey.isPressed;
+            bool isSimChordDown = keyboard != null && keyboard.bKey.isPressed && keyboard.mKey.isPressed;
             bool isChordActive = (isLeftDown && isRightDown) || isSimChordDown;
 
             if (isChordActive && !wasThumbstickChordActive)
