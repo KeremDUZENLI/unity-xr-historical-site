@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/Demo-Interactive-WEB.unity
-    guid: 44994b3f47fdbd74b8f5e9e4db11d0a4
+    path: Assets/Scenes/Demo-Panorama-HMD.unity
+    guid: 11719dda86687ff4b83c8b1af220b72a
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
     com.unity.xr.management.loader_settings: {fileID: 11400000, guid: 9e3132990c72d6e4e9521ba47b31b574, type: 2}
